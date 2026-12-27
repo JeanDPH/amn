@@ -27,3 +27,4 @@ backend/uploads/*
 coverage/
 playwright-report/
 test-results/
+.vscode
