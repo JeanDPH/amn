@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Compilados
+dist/
+frontend/dist/
+backend/.venv/
+
+# Entorno y secretos
+.env
+.env.local
+*.local
+
+# Base de datos local y archivos subidos
+*.db
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Herramientas y sistema
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+coverage/
+playwright-report/
+test-results/

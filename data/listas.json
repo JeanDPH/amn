@@ -1,0 +1,23 @@
+{
+  "listas": [
+    {
+      "id": "animes",
+      "nombre": "Animes",
+      "tipo": "anime",
+      "items": []
+    },
+    {
+      "id": "mangas",
+      "nombre": "Mangas",
+      "tipo": "manga",
+      "items": []
+    },
+    {
+      "id": "novelas",
+      "nombre": "Novelas",
+      "tipo": "novela",
+      "items": []
+    }
+  ],
+  "generosPersonalizados": []
+}

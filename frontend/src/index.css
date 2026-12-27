@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-line: var(--ink-line);
+  --color-paper: var(--paper);
+  --color-coral: var(--coral);
+  --color-coral-dark: var(--coral-dark);
+  --color-sage: var(--sage);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: #f6f3ed;
+  --foreground: #1d1a16;
+  --card: #fffdf9;
+  --card-foreground: #1d1a16;
+  --popover: #fffdf9;
+  --popover-foreground: #1d1a16;
+  --primary: #e65c36;
+  --primary-foreground: #fffaf5;
+  --secondary: #ede7dc;
+  --secondary-foreground: #2a251f;
+  --muted: #ede8df;
+  --muted-foreground: #756d62;
+  --accent: #f3e7da;
+  --accent-foreground: #2a251f;
+  --destructive: #c53d2f;
+  --destructive-foreground: #fffaf5;
+  --border: #e3dbcf;
+  --input: #d9d0c2;
+  --ring: #e65c36;
+
+  --ink: #181614;
+  --ink-soft: #24211d;
+  --ink-line: #34302a;
+  --paper: #f6f3ed;
+  --coral: #e65c36;
+  --coral-dark: #c94824;
+  --sage: #8ea48a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100dvh;
+    font-feature-settings: "ss01" on, "cv11" on;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--coral) 28%, transparent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes amn-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes amn-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * Los diálogos se centran con las utilidades translate de Tailwind.
+ * Por eso aquí solo animamos scale: si usáramos translate() dentro de
+ * transform, el desplazamiento se sumaría al de Tailwind y el diálogo
+ * aparecería descentrado mientras dura la animación.
+ */
+@keyframes amn-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes amn-zoom-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+}
+
+@keyframes amn-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes amn-slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes amn-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes amn-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes amn-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes amn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes amn-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--float-rotate, 0deg));
+  }
+}
+
+@keyframes amn-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.amn-rise {
+  animation: amn-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.amn-float {
+  animation: amn-float 7s ease-in-out infinite;
+}
+
+/* Radix Dialog / AlertDialog */
+[data-slot="dialog-overlay"][data-state="open"],
+[data-slot="alert-dialog-overlay"][data-state="open"] {
+  animation: amn-fade-in 180ms ease-out;
+}
+[data-slot="dialog-overlay"][data-state="closed"],
+[data-slot="alert-dialog-overlay"][data-state="closed"] {
+  animation: amn-fade-out 140ms ease-in;
+}
+[data-slot="dialog-content"][data-state="open"],
+[data-slot="alert-dialog-content"][data-state="open"] {
+  animation: amn-zoom-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-slot="dialog-content"][data-state="closed"],
+[data-slot="alert-dialog-content"][data-state="closed"] {
+  animation: amn-zoom-out 140ms ease-in;
+}
+
+/* Radix Sheet */
+[data-slot="sheet-overlay"][data-state="open"] {
+  animation: amn-fade-in 200ms ease-out;
+}
+[data-slot="sheet-overlay"][data-state="closed"] {
+  animation: amn-fade-out 150ms ease-in;
+}
+[data-slot="sheet-content"][data-side="right"][data-state="open"] {
+  animation: amn-slide-in-right 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-slot="sheet-content"][data-side="right"][data-state="closed"] {
+  animation: amn-slide-out-right 180ms ease-in;
+}
+[data-slot="sheet-content"][data-side="left"][data-state="open"] {
+  animation: amn-slide-in-left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-slot="sheet-content"][data-side="left"][data-state="closed"] {
+  animation: amn-slide-out-left 180ms ease-in;
+}
+
+/* Radix Select / DropdownMenu */
+[data-slot="select-content"][data-state="open"],
+[data-slot="dropdown-content"][data-state="open"],
+[data-slot="select-content"][data-state="open"] {
+  animation: amn-pop-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sonner */
+[data-sonner-toaster] [data-sonner-toast] {
+  animation: amn-toast-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

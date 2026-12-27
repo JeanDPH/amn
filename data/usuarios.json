@@ -1,0 +1,10 @@
+{
+  "usuarios": [
+    {
+      "id": "usr_yhan",
+      "nombreUsuario": "yhan",
+      "password": "0013010",
+      "fechaCreacion": "2026-12-26T00:00:00.000Z"
+    }
+  ]
+}
